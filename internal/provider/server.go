@@ -2,7 +2,6 @@ package provider
 
 import (
 	"context"
-	"fmt"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -175,5 +174,5 @@ func (s *GRPCServer) findGroup(id string) (*NodeGroup, error) {
 			return ng, nil
 		}
 	}
-	return nil, status.Errorf(codes.NotFound, "node group %q not found", fmt.Sprintf(id))
+	return nil, status.Errorf(codes.NotFound, "node group %q not found", id)
 }
